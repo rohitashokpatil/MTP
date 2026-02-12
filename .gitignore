@@ -1,0 +1,55 @@
+# =========================
+# BUILD / GENERATED FILES
+# =========================
+*.o
+*.so
+*.a
+*.out
+*.bin
+
+# =========================
+# KERNEL & BUSYBOX SOURCES
+# =========================
+linux-*/
+busybox-*/
+
+# Source archives
+*.tar
+*.tar.xz
+*.tar.gz
+*.tar.bz2
+
+# =========================
+# QEMU / VM IMAGES
+# =========================
+qemu/
+qemu-dist/
+*.qcow2
+*.img
+
+# =========================
+# ROOT FILESYSTEM
+# =========================
+rootfs*
+initramfs*
+bin/
+lib/
+dev/
+proc/
+sys/
+
+# =========================
+# COVERAGE / FUZZING OUTPUT
+# =========================
+usb_callgraph_db
+results/
+coverage/
+logs/
+
+# =========================
+# TEMP / EDITOR
+# =========================
+*.swp
+*.log
+.DS_Store
+

@@ -1,0 +1,36 @@
+#!/bin/sh
+
+# 1. Mount essential kernel filesystems
+mount -t devtmpfs devtmpfs /dev
+mount -t proc proc /proc
+mount -t sysfs sysfs /sys
+
+# 2. Create the mount point (even though we use dd, it's good for the environment)
+mkdir -p /mnt
+
+# 3. Clean the screen
+clear
+echo "==============================================="
+echo "   LibAFL + QEMU USB Fuzzer: Driver Active     "
+echo "==============================================="
+
+# 4. Trigger the USB Stack
+echo "[*] Initializing USB Bus..."
+sleep 1 
+
+# 5. The Fuzzing Trigger
+# We use dd to read the RAW device. This forces the following:
+# - XHCI Controller DMA transfers
+# - USB Storage Driver (bulk-only transport)
+# - SCSI Midlayer parsing
+echo "[*] Triggering Raw USB Scan on /dev/sdb..."
+
+# Read 512KB of fuzzed data. 
+# We ignore errors because the fuzzer might generate "bad" device states.
+dd if=/dev/sdb of=/dev/null bs=4k count=128 2>/dev/null
+
+echo "[*] Scan complete. Dropping to shell for snapshot."
+
+# 6. Final Shell
+# You should take the 'savevm' right when you see the '~ #' prompt.
+exec sh
