@@ -1,0 +1,9 @@
+[package]
+name = "usb_fuzzer"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+libafl = "0.11.2"
+libafl_qemu = { version = "0.11.2", features = ["x86_64", "systemmode"] }
+libafl_bolts = "0.11.2"
